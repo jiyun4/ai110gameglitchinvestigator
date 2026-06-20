@@ -26,7 +26,7 @@ It wrote the code, ran away, and now the game is unplayable.
 ## 📝 Document Your Experience
 
 - [x] **Describe the game's purpose.**
-  The game is a number-guessing game called "Glitchy Guesser," built with Streamlit. The app picks a secret number within a range that depends on the chosen difficulty (Easy, Normal, or Hard), and the player tries to guess it within a limited number of attempts. After each guess the game gives a hint ("Go HIGHER" or "Go LOWER") and updates a running score. The goal is to guess the secret in as few attempts as possible to earn the highest score.
+  The game is a number-guessing game called "Glitchy Guesser," built with Streamlit. The app picks a secret number, and the player tries to guess it within a limited number of attempts. After each guess the game gives a hint and updates a running score. The goal is to guess the secret in as few attempts as possible to earn the highest score.
 
 - [x] **Detail which bugs you found.**
   The main bugs were in the scoring logic in `update_score`, flagged by the `# FIXME: Logic breaks here` comments in `app.py`. First, a winning score used `100 - 10 * (attempt_number + 1)`, an off-by-one error that under-rewarded the player so a first-attempt win scored only 80 instead of the full 100. Second, a "Too High" guess ran through an even/odd branch that *added* 5 points on even-numbered attempts, meaning a wrong guess could actually raise your score and behave differently from a "Too Low" guess. I also found that the original tests in `test_game_logic.py` were broken, comparing the full `(outcome, message)` tuple returned by `check_guess` against a plain string.
